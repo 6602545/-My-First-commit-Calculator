@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULATOR</title>
+
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200vh;
+            background-color: #717c79;
+            margin: 0;
+        }
+        #display{
+            width: 100%;
+            height: 80px;
+            background-color: none;
+            color: #6a6767;
+            border: none;
+            font-size: 2.5rem;
+            text-align: right;
+            padding: 10px 15px;
+            box-sizing: border-box;
+            border-radius:  15px;
+            margin-bottom: 10px;
+        }
+        .calculator{
+            background-color: #75757c;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 200px;
+            height: 250px;
+        }
+        .button-grid{
+           display: grid;
+           gap: 10px;
+           grid-template-columns:  repeat(4,2fr);
+        }
+        button.calc-btn{
+            padding: 20px;
+            font-size: 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            
+        }
+        button.calc-btn:hover{
+            background-color: #989696;
+        }
+        button.calc-btn:active{
+            background-color: #143180;
+        }
+        button.operator{
+            background-color: #85817a;
+        }
+        button.operator:hover{
+            background-color: #dec56a;
+        }
+        button.operator:active{
+            background-color: #081005;
+        }
+        button.equal{
+            background-color: #363838;
+        }
+        button.equal:hover{
+            background-color: #848681;
+        }
+        button.equal:active{
+            background-color: #5d616b;
+        }
+        button.clear{
+            background-color: #3f3f3d;
+        }
+        button.clear:hover{
+            background-color: #c77e68;
+        }
+        button.clac-btn-zero{
+            text-align: center;
+            justify-content: center;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" placeholder="0" readonly>
+        <div class="button-grid">
+            <button class="clac-btn clear" onclick="clearDisplay()">C</button>
+            <button class="clac-btn operator" onclick="appendOperator('/')">/</button>
+            <button class="clac-btn operator" onclick="appendOperator('*')">*</button>
+            <button class="clac-btn operator" onclick="appendOperator('-')">-</button>
+            
+            <button class="clac-btn" onclick="appendNumber('7')">7</button>
+            <button class="clac-btn" onclick="appendNumber('8')">8</button>
+            <button class="clac-btn" onclick="appendNumber('9')">9</button>
+            <button class="clac-btn operator" onclick="appendOperator('+')">+</button>
+            
+            <button class="clac-btn" onclick="appendNumber('4')">4</button>
+            <button class="clac-btn" onclick="appendNumber('5')">5</button>
+            <button class="clac-btn" onclick="appendNumber('6')">6</button>
+            <button class="clac-btn equal" onclick="calculate()">=</button>
+            
+            <button class="clac-btn" onclick="appendNumber('1')">1</button>
+            <button class="clac-btn" onclick="appendNumber('2')">2</button>
+            <button class="clac-btn" onclick="appendNumber('3')">3</button>
+            <button class="clac-btn" onclick="appendNumber('.')">.</button>
+
+            <button class="clac-btn-zero" onclick="appendNumber('0')">0</button>
+        </div>
+    </div>
+</body>
+<script>
+    const display = document.getElementById('display');
+
+    function appendNumber(number){
+        display.value += number;
+    }
+    function appendOperator(operator){
+        display.value += Operator;
+    }
+    function clearDisplay(){
+        display.value ="";
+    }
+    function appendOperator(operator){
+        if(display.value === "Error" || display.value ===""){
+            return;
+        }
+        const lastChar = display.value.slice(-1);
+        if(['+','-','*','/'].includes(lastChar)){
+            display.value = display.value.slice(0,-1) + operator;
+        } else{
+            display.value += operator;
+        }
+
+    }
+    function calculate(){
+        try{
+            if(display.value !== ""){
+                display.value = String(eval(display.value));
+            }
+        } catch (error){
+            display.value = "Error";
+        }
+    }
+
+</script>
+</html>
